@@ -1,123 +1,381 @@
 
-const PASSWORD = "cherryloulovesmocha";
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-let noClicks = 0;
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 
+    font-family: "Trebuchet MS", Arial, sans-serif;
 
-// PAGE NAVIGATION
+    background: linear-gradient(
+        135deg,
+        #ffe0ec,
+        #ffc1d9,
+        #ffdeeb
+    );
 
-function showPage(pageId) {
+    overflow-x: hidden;
+    color: #a83260;
+}
 
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
+.container {
+    width: 100%;
+    max-width: 550px;
+}
 
-    document.getElementById(pageId).classList.add("active");
+.page {
+    display: none;
+    text-align: center;
+    padding: 35px 25px;
+
+    background: rgba(255, 255, 255, 0.65);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 28px;
+
+    box-shadow: 0 12px 35px rgba(196, 75, 125, 0.18);
+
+    animation: fadeIn 0.6s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    font-size: 2rem;
+    color: #d63384;
+    margin: 18px 0 12px;
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 8px 0;
+    color: #87415f;
 }
 
 
-// PASSWORD CHECK
+/* INTRO SCENE */
 
-function checkPassword() {
+.intro-scene {
+    position: relative;
 
-    const input = document.getElementById("passwordInput");
-    const message = document.getElementById("passwordMessage");
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
-    if (input.value.trim().toLowerCase() === PASSWORD.toLowerCase()) {
+    width: 100%;
+    max-width: 400px;
+    min-height: 200px;
 
-        message.textContent = "";
-        input.value = "";
+    margin: 0 auto;
+    padding: 0 10px;
+}
 
-        showPage("welcomePage");
+.intro-sticker {
+    width: 120px;
+    height: 120px;
 
-    } else {
+    object-fit: contain;
 
-        message.textContent =
-            "Oops! That's not the password. Try again 💗";
+    position: relative;
+    z-index: 2;
 
-        input.value = "";
+    animation: runToGirl 2.5s ease-in-out forwards;
+}
+
+.girl-picture {
+    width: 150px;
+    height: 170px;
+
+    object-fit: cover;
+
+    border: 5px solid white;
+    border-radius: 20px;
+
+    box-shadow: 0 5px 15px rgba(214, 51, 132, 0.2);
+}
+
+@keyframes runToGirl {
+    0% {
+        transform: translateX(-10px);
+    }
+
+    15% {
+        transform: translateX(15px);
+    }
+
+    30% {
+        transform: translateX(35px);
+    }
+
+    50% {
+        transform: translateX(55px);
+    }
+
+    70% {
+        transform: translateX(75px);
+    }
+
+    85% {
+        transform: translateX(90px);
+    }
+
+    100% {
+        transform: translateX(100px);
+    }
+}
+
+.intro-sticker.admiring {
+    animation: none;
+    transform: translateX(100px);
+}
+
+.intro-sticker.in-love {
+    animation: loveBounce 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes loveBounce {
+    from {
+        transform: translateX(100px) translateY(0) scale(1);
+    }
+
+    to {
+        transform: translateX(100px) translateY(-12px) scale(1.1);
     }
 }
 
 
-// NO BUTTON
+/* GENERAL STICKERS */
 
-function sayNo() {
+.sticker {
+    width: 170px;
+    max-width: 70%;
+    height: auto;
 
-    noClicks++;
+    object-fit: contain;
 
-    const noMessage = document.getElementById("noMessage");
-    const questionSticker = document.getElementById("questionSticker");
+    margin: 10px auto;
+    display: block;
+}
 
-    const yesButton = document.getElementById("yesButton");
-    const noButton = document.getElementById("noButton");
 
-    const sadStickers = [
-        "SAD BEER STICKER.gif",
-        "SCARED HORROR.gif",
-        "SAD REGRET.gif"
-    ];
+/* PASSWORD */
 
-    const messages = [
-        "Are you sure? 🥺",
-        "Please think about it again...",
-        "I'll be really happy if you say yes. 💗"
-    ];
+input {
+    width: 100%;
+    max-width: 300px;
 
-    if (noClicks <= 3) {
-        questionSticker.src = sadStickers[noClicks - 1];
+    padding: 14px;
+    margin: 15px 0;
+
+    border: 2px solid #ff9fc5;
+    border-radius: 14px;
+
+    outline: none;
+
+    background: #fff7fb;
+    color: #a83260;
+
+    font-size: 1rem;
+    text-align: center;
+}
+
+input:focus {
+    border-color: #e75499;
+    box-shadow: 0 0 8px rgba(231, 84, 153, 0.2);
+}
+
+.pink-button {
+    padding: 13px 30px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #e75499;
+    color: white;
+
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pink-button:hover {
+    background: #d63384;
+    transform: scale(1.05);
+}
+
+
+/* IMAGE BUTTONS */
+
+.image-button {
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    margin: 15px 8px 5px;
+
+    transition: transform 0.25s ease;
+}
+
+.image-button img {
+    width: 125px;
+    height: auto;
+    object-fit: contain;
+}
+
+.image-button:hover {
+    transform: scale(1.08);
+}
+
+
+/* QUESTION PAGE */
+
+.small-text {
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+.question-message {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin: 15px auto;
+    max-width: 430px;
+    color: #87415f;
+}
+
+.question-final {
+    color: #d63384;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    margin-top: 25px;
+}
+
+.try-no {
+    color: #e75499;
+    font-size: 0.85rem;
+    font-style: italic;
+    margin-top: 12px;
+    animation: gentleBounce 1.5s infinite;
+}
+
+@keyframes gentleBounce {
+    0%, 100% {
+        transform: translateY(0);
     }
 
-    noMessage.textContent =
-        messages[Math.min(noClicks - 1, messages.length - 1)];
+    50% {
+        transform: translateY(-4px);
+    }
+}
 
-    const yesScale = 1 + (noClicks * 0.25);
+.answer-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-    yesButton.style.transform = `scale(${yesScale})`;
+    gap: 15px;
+    margin-top: 20px;
 
-    if (noClicks >= 3) {
+    min-height: 100px;
+}
 
-        noButton.style.display = "none";
+.yes-button {
+    transition: transform 0.25s ease;
+}
 
-        noMessage.textContent =
-            "Only the YES button is left now hehe 💗";
+.no-button {
+    transition: transform 0.25s ease;
+}
+
+.message {
+    color: #d63384;
+    font-weight: bold;
+
+    min-height: 25px;
+    margin-top: 15px;
+}
+
+
+/* YES PAGE */
+
+.thank-you {
+    margin: 20px auto;
+    max-width: 420px;
+}
+
+.final-message {
+    font-weight: bold;
+    color: #d63384;
+    margin-top: 20px;
+}
+
+.celebration {
+    width: 190px;
+}
+
+.dance {
+    width: 150px;
+    margin-top: 20px;
+}
+
+
+/* PAGE ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
 
-// YES BUTTON
+/* MOBILE RESPONSIVE */
 
-function sayYes() {
+@media (max-width: 480px) {
 
-    showPage("yesPage");
+    .page {
+        padding: 28px 16px;
+    }
 
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .intro-scene {
+        gap: 10px;
+    }
+
+    .intro-sticker {
+        width: 100px;
+        height: 100px;
+    }
+
+    .girl-picture {
+        width: 125px;
+        height: 145px;
+    }
+
+    .image-button img {
+        width: 110px;
+    }
+
+    .question-message {
+        font-size: 0.9rem;
+    }
 }
-
-
-// INTRO ANIMATION
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const introSticker = document.getElementById("introSticker");
-
-    // Wait until the running animation finishes
-    introSticker.addEventListener("animationend", function () {
-
-        // Change to admiring animation
-        introSticker.src = "ADMIRING.gif";
-
-        introSticker.classList.add("admiring");
-
-        // After admiring, change to in-love animation
-        setTimeout(function () {
-
-            introSticker.src = "HAPPY IN LOVE (2).gif";
-
-            introSticker.classList.remove("admiring");
-            introSticker.classList.add("in-love");
-
-        }, 2500);
-
-    }, { once: true });
-
-});
